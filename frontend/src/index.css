@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    @apply bg-[#eef2f7] text-slate-900 dark:bg-[#060911] dark:text-slate-100 transition-colors duration-300 antialiased;
+  }
+
+  /* Custom iOS Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-700/80 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-600;
+  }
+}
+
+@layer components {
+  /* iOS 2026 Liquid Glass Card */
+  .card,
+  .ios-glass {
+    @apply bg-white/80 dark:bg-slate-900/65 backdrop-blur-2xl border border-slate-200/90 dark:border-white/[0.11] rounded-3xl p-5 sm:p-6 transition-all duration-300;
+    box-shadow:
+      0 12px 34px -6px rgba(15, 23, 42, 0.06),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  }
+
+  html.dark .card,
+  html.dark .ios-glass {
+    box-shadow:
+      0 16px 40px -8px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .ios-subcard {
+    @apply bg-slate-100/85 dark:bg-slate-800/55 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08] rounded-2xl p-3.5 transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-semibold py-2.5 px-5 rounded-2xl transition-all duration-300 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-slate-200/80 hover:bg-slate-300/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-800 dark:text-slate-100 font-semibold py-2.5 px-4 rounded-2xl border border-slate-300/80 dark:border-white/10 transition-all duration-200 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply bg-white/95 dark:bg-slate-800/75 border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white rounded-2xl px-4 py-2.5 focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all duration-200 placeholder-slate-400 dark:placeholder-slate-400;
+  }
+
+  .text-ios-title {
+    @apply text-slate-900 dark:text-white;
+  }
+
+  .text-ios-body {
+    @apply text-slate-700 dark:text-slate-200;
+  }
+
+  .text-ios-muted {
+    @apply text-slate-500 dark:text-slate-400;
+  }
+}
+
+/* iOS 2026 Ambient Mesh Background */
+.ios-mesh-bg {
+  position: relative;
+  isolation: isolate;
+}
+
+.ios-mesh-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.14), transparent 38%),
+    radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.14), transparent 36%),
+    radial-gradient(circle at 75% 85%, rgba(168, 85, 247, 0.12), transparent 40%),
+    radial-gradient(circle at 22% 82%, rgba(20, 184, 166, 0.10), transparent 38%);
+  pointer-events: none;
+}
+
+html.dark .ios-mesh-bg::before {
+  background:
+    radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.18), transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.16), transparent 38%),
+    radial-gradient(circle at 75% 85%, rgba(168, 85, 247, 0.15), transparent 42%),
+    radial-gradient(circle at 22% 82%, rgba(20, 184, 166, 0.12), transparent 40%);
+}
+
+/* Typing animation for chatbot */
+@keyframes typingDot {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+.typing-dot {
+  animation: typingDot 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }

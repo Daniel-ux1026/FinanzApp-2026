@@ -1,0 +1,69 @@
+{
+  "name": "finanzapp-desktop",
+  "version": "1.0.0",
+  "description": "FinanzApp 2026 - Aplicación Desktop Portable (Windows 11 & macOS)",
+  "author": "Daniel-ux1026",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable",
+    "build:win:local": "electron-builder --win portable --config.win.signAndEditExecutable=false",
+    "build:mac": "electron-builder --mac dmg zip",
+    "build:all": "electron-builder --win portable --mac dmg zip"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.danielux1026.finanzapp2026",
+    "productName": "FinanzApp 2026",
+    "copyright": "Copyright © 2026 Daniel-ux1026",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "web/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "FinanzApp-2026-v${version}-Windows11-Portable.${ext}"
+    },
+    "portable": {
+      "artifactName": "FinanzApp-2026-v${version}-Windows11-Portable.exe"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.finance",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "FinanzApp-2026-v${version}-macOS-${arch}.${ext}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+backend/target/
+frontend/dist/
+desktop/dist/
+desktop/web/
+desktop/release/
+*.exe
+*.dmg
+*.AppImage
+*.zip
+*.blockmap
+
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env
+*.local
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
